@@ -2,6 +2,7 @@ import { PrismaClient } from '@prisma/client'
 import Link from 'next/link'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import GasPrefetch from './GasPrefetch'
 
 const prisma = new PrismaClient()
 
@@ -32,6 +33,7 @@ export default async function Home() {
   return (
     <>
       <Header />
+      <GasPrefetch />
 
       <div className="home">
       <section className="hero" style={{ position: 'relative' }}>
@@ -55,7 +57,7 @@ export default async function Home() {
               </Link>
               <Link href="/menu" className="btn-ghost-hero">メニューを見る</Link>
             </div>
-            <Link href="/confirm" className="hero-confirm-link">ご予約の確認・変更・キャンセルはこちら →</Link>
+            <Link href="/confirm" className="hero-confirm-link">ご予約の確認・変更・キャンセルは<span style={{ whiteSpace: 'nowrap' }}>こちら →</span></Link>
           </div>
         </div>
       </section>
