@@ -257,7 +257,6 @@ export default function BookingClient({
           key={dateStr} 
           className={className}
           onClick={() => {
-            if (isLoadingGas) return
               if (isAvailable) {
               setSelectedDate(dateStr)
               setSelectedTime(null)
@@ -274,13 +273,12 @@ export default function BookingClient({
       <div className="calendar-container" id="calendar-container" style={{ position: 'relative' }}>
         {isLoadingGas && (
           <div style={{
-            position: 'absolute', top: '8px', right: '8px', zIndex: 10,
-            background: 'rgba(255,255,255,0.9)', border: '1px solid var(--primary)',
-            borderRadius: '999px', padding: '2px 10px',
-            fontSize: '0.75rem', fontWeight: 'bold', color: 'var(--primary)',
-            pointerEvents: 'none'
+            position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, 
+            background: 'rgba(255,255,255,0.8)', zIndex: 10, display: 'flex', 
+            alignItems: 'center', justifyContent: 'center', borderRadius: '12px',
+            fontWeight: 'bold', color: 'var(--primary)'
           }}>
-            空き状況を確認中…
+            予約状況を取得中...
           </div>
         )}
         <div className="calendar-header">
