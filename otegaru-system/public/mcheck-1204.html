@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><meta charset="utf-8"><title>mobile check</title>
+<style>
+body{font-family:sans-serif;background:#fff;margin:0;padding:16px;font-size:14px}
+h2{font-size:16px;margin:28px 0 8px}
+.frame{border:2px solid #333;display:block;background:#fff}
+.row{display:flex;gap:32px;align-items:flex-start}
+.result{background:#f3f3f3;border:1px solid #999;padding:8px;margin:8px 0;white-space:pre-wrap;max-width:820px}
+</style></head>
+<body>
+<h1 style="font-size:18px">スマホ幅チェック（自動測定つき）</h1>
+<p>各フレームの中身は、その幅で描画されます。測定結果は各フレーム下に自動表示されます。</p>
+<h2>トップページ /</h2>
+<div class="row">
+<div><div>390px (iPhone)</div><iframe class="frame" id="f_top_390" src="/" width="390" height="700"></iframe><div class="result" id="r_top_390">測定中…</div></div>
+<div><div>360px (Android)</div><iframe class="frame" id="f_top_360" src="/" width="360" height="700"></iframe><div class="result" id="r_top_360">測定中…</div></div>
+</div>
+<h2>メニュー /menu</h2>
+<div class="row">
+<div><div>390px (iPhone)</div><iframe class="frame" id="f_menu_390" src="/menu" width="390" height="700"></iframe><div class="result" id="r_menu_390">測定中…</div></div>
+<div><div>360px (Android)</div><iframe class="frame" id="f_menu_360" src="/menu" width="360" height="700"></iframe><div class="result" id="r_menu_360">測定中…</div></div>
+</div>
+<h2>予約 /booking</h2>
+<div class="row">
+<div><div>390px (iPhone)</div><iframe class="frame" id="f_booking_390" src="/booking" width="390" height="700"></iframe><div class="result" id="r_booking_390">測定中…</div></div>
+<div><div>360px (Android)</div><iframe class="frame" id="f_booking_360" src="/booking" width="360" height="700"></iframe><div class="result" id="r_booking_360">測定中…</div></div>
+</div>
+<script>
+function measure(id, rid, w) {
+  var f = document.getElementById(id), out = document.getElementById(rid);
+  try {
+    var doc = f.contentDocument, win = f.contentWindow;
+    var sw = doc.documentElement.scrollWidth;
+    var lines = [];
+    lines.push('innerWidth=' + win.innerWidth + ' scrollWidth=' + sw + ' 横はみ出し=' + (sw > w + 1 ? 'あり' : 'なし'));
+    var bad = [];
+    var els = doc.querySelectorAll('body *');
+    for (var i = 0; i < els.length && bad.length < 6; i++) {
+      var r = els[i].getBoundingClientRect();
+      if (r.width > 0 && (r.right > w + 2 || r.left < -2)) {
+        bad.push(els[i].tagName + '.' + String(els[i].className).slice(0, 40) + ' right=' + Math.round(r.right) + ' text=' + (els[i].textContent || '').trim().slice(0, 20));
+      }
+    }
+    lines.push(bad.length ? 'はみ出し要素:
+' + bad.join('
+') : 'はみ出し要素: なし');
+    out.textContent = lines.join('
+');
+  } catch (e) {
+    out.textContent = '測定エラー: ' + e.message;
+  }
+}
+function runAll() {
+  measure('f_top_390', 'r_top_390', 390);
+  measure('f_top_360', 'r_top_360', 360);
+  measure('f_menu_390', 'r_menu_390', 390);
+  measure('f_menu_360', 'r_menu_360', 360);
+  measure('f_booking_390', 'r_booking_390', 390);
+  measure('f_booking_360', 'r_booking_360', 360);
+}
+window.addEventListener('load', function () {
+  setTimeout(runAll, 4000);
+  setTimeout(runAll, 12000);
+  setTimeout(runAll, 25000);
+});
+</script>
+</body></html>
