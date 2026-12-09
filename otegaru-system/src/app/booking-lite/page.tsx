@@ -131,7 +131,7 @@ export default async function BookingLitePage({ searchParams }: { searchParams: 
           <p><strong>メニューを選ぶ</strong></p>
           {menus.map(m => (
             <label key={m.id} className="lite-menu">
-              <input type="radio" name="menu" value={m.id} defaultChecked={m.id === selectedMenu.id} /> {m.name}（{m.duration}） ¥{parseInt(m.price).toLocaleString()}
+              <input type="radio" name="menu" value={m.id} defaultChecked={m.id === selectedMenu.id} /> {m.name} ¥{parseInt(m.price).toLocaleString()}
               {m.description ? <><br /><span>{m.description}</span></> : null}
             </label>
           ))}
@@ -165,7 +165,7 @@ export default async function BookingLitePage({ searchParams }: { searchParams: 
       <p><a href={`/booking-lite?date=${date}`}>← 時間を選び直す</a></p>
       <div className="lite-box">
         <p>日時：{formatDateJa(date)} {time}〜</p>
-        <p>メニュー：{selectedMenu.name}（{selectedMenu.duration}） ¥{parseInt(selectedMenu.price).toLocaleString()}</p>
+        <p>メニュー：{selectedMenu.name} ¥{parseInt(selectedMenu.price).toLocaleString()}</p>
         <p>お支払い：現金のみ</p>
       </div>
       <form method="post" action="/booking-lite/submit">
@@ -174,7 +174,7 @@ export default async function BookingLitePage({ searchParams }: { searchParams: 
         <p><strong>メニュー</strong></p>
         {menus.map(m => (
           <label key={m.id} className="lite-menu">
-            <input type="radio" name="menu" value={m.name} defaultChecked={m.id === selectedMenu.id} /> {m.name}（{m.duration}） ¥{parseInt(m.price).toLocaleString()}
+            <input type="radio" name="menu" value={m.name} defaultChecked={m.id === selectedMenu.id} /> {m.name} ¥{parseInt(m.price).toLocaleString()}
           </label>
         ))}
         <p>メニューを変えると、時間によっては予約できない場合があります。その場合はエラーが表示されますので、時間から選び直してください。</p>
