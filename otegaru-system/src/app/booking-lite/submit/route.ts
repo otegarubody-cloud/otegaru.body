@@ -7,7 +7,7 @@ function escapeHtml(s: string) {
 }
 
 function errorPage(message: string, backHref: string) {
-  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>予約できませんでした | おてがる整体</title></head><body style="max-width:640px;margin:0 auto;padding:16px;font-size:18px;line-height:1.8;color:#3a2e28;background:#fdf8f2"><p><a href="/booking-lite" style="color:#a85b2a">← 日付から選び直す</a></p><h1 style="font-size:1.6rem">おてがる整体</h1><h2 style="font-size:1.25rem">予約できませんでした</h2><div style="padding:16px;border-radius:12px;background:#fdecea;border:2px solid #d88"><p>${escapeHtml(message)}</p></div><p><a href="${escapeHtml(backHref)}" style="color:#a85b2a">時間から選び直す</a></p><p><a href="/booking-lite" style="color:#a85b2a">日付から選び直す</a></p></body></html>`
+  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>予約できませんでした | おてがる整体</title></head><body style="max-width:640px;margin:0 auto;padding:20px 20px 48px;font-size:18px;line-height:1.8;color:#3a2e28;background:#fff"><p><a href="/booking-lite" style="color:#a85b2a">← 日付から選び直す</a></p><h1 style="font-size:1.6rem">おてがる整体</h1><h2 style="font-size:1.35rem">予約できませんでした</h2><div style="padding:20px;border-radius:12px;background:#fff;border:1px solid #d6d3d1;border-left:4px solid #a85b2a"><p>${escapeHtml(message)}</p></div><p><a href="${escapeHtml(backHref)}" style="color:#a85b2a">時間から選び直す</a></p><p><a href="/booking-lite" style="color:#a85b2a">日付から選び直す</a></p></body></html>`
 }
 
 export async function POST(req: Request) {
