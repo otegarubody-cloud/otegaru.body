@@ -49,7 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className={notoSansJP.className}>{children}</body>
+      <body className={notoSansJP.className}>{children}<script defer src="/_vercel/insights/script.js"></script></body>
     </html>
   );
 }
