@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createReservation } from '../actions'
 import { BUFFER_MINUTES } from '../../lib/booking'
@@ -42,9 +42,9 @@ export default function BookingClient({
   // GAS data states
   const [gasDates, setGasDates] = useState<{ date: string, status: string }[]>([])
   const [gasBusySlotsState, setGasBusySlotsState] = useState<GasBusySlot[]>([])
-  const [isLoadingGas, setIsLoadingGas] = useState(true)
+  const [isLoadingGas, setIsLoadingGas] = useState(true); const [gasError, setGasError] = useState(false)
 
-  useEffect(() => {
+  const loadGasData = useCallback(() => { setIsLoadingGas(true); setGasError(false)
     try {
       const raw = sessionStorage.getItem('gasDataV1')
       if (raw) {
@@ -60,21 +60,21 @@ export default function BookingClient({
       }
     } catch {
     }
-    fetch('https://script.google.com/macros/s/AKfycby-mLIQe6MH3xq4G5LBlLv1RZqAcMAAp5dquqdC1mFp-aCikcPDsOOWb70Q4PsV8D4X/exec')
-      .then(res => res.json())
-      .then(data => {
-        if (data.status === 'success') {
+    const controller = new AbortController(); const timeoutId = setTimeout(() => controller.abort(), 12000); fetch('/api/gas', { signal: controller.signal })
+      .then(res => { if (!res.ok) throw new Error('GAS responded ' + res.status); return res.json() })
+      .then(data => { if (data.status !== 'success') throw new Error('GAS status not success')
+        //
           setGasDates(data.dates || [])
           setGasBusySlotsState(data.busySlots || [])
-        }
+        //
         try {
           sessionStorage.setItem('gasDataV1', JSON.stringify({ ts: Date.now(), data }))
         } catch {
         }
       })
-      .catch(err => console.error('Failed to load GAS data', err))
-      .finally(() => setIsLoadingGas(false))
-  }, [])
+      .catch(() => setGasError(true))
+      .finally(() => { clearTimeout(timeoutId); setIsLoadingGas(false) })
+  }, []); useEffect(() => { loadGasData() }, [loadGasData])
 
   useEffect(() => {
     if (autoMenu) {
@@ -271,14 +271,14 @@ export default function BookingClient({
 
     return (
       <div className="calendar-container" id="calendar-container" style={{ position: 'relative' }}>
-        {isLoadingGas && (
+        { (isLoadingGas || (gasError && !isLoadingGas)) && (
           <div style={{
             position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, 
             background: 'rgba(255,255,255,0.8)', zIndex: 10, display: 'flex', 
             alignItems: 'center', justifyContent: 'center', borderRadius: '12px',
             fontWeight: 'bold', color: 'var(--primary)'
           }}>
-            予約状況を取得中...
+            {gasError ? <>予約状況を取得できませんでした<button type="button" onClick={loadGasData}>もう一度読み込む</button></> : '予約状況を取得中...'}
           </div>
         )}
         <div className="calendar-header">
