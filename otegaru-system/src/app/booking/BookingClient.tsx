@@ -74,7 +74,7 @@ export default function BookingClient({
       })
       .catch(() => setGasError(true))
       .finally(() => { clearTimeout(timeoutId); setIsLoadingGas(false) })
-  }, []); useEffect(() => { loadGasData() }, [loadGasData]) /* 10秒ウォッチドッグ: 読み込みが終わらない場合は取得失敗と同じエラー表示に切り替える */ useEffect(() => { if (!isLoadingGas) return; const timer = setTimeout(() => { setGasError(true); setIsLoadingGas(false) }, 10000); return () => clearTimeout(timer) }, [isLoadingGas])
+  }, []); useEffect(() => { loadGasData() }, [loadGasData]); /* 10秒ウォッチドッグ: 読み込みが終わらない場合は取得失敗と同じエラー表示に切り替える */ useEffect(() => { if (!isLoadingGas) return; const timer = setTimeout(() => { setGasError(true); setIsLoadingGas(false) }, 10000); return () => clearTimeout(timer) }, [isLoadingGas]);
 
   useEffect(() => {
     if (autoMenu) {
