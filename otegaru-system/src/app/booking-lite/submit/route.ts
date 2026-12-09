@@ -1,4 +1,4 @@
-// 軽い予約ページの送信先。メインの予約フローと同じ createReservation を
+// 予約ページの送信先。メインの予約フローと同じ createReservation を
 // 呼び、成功時は完了ページへ、失敗時は理由を示す plain なエラーページを返す。
 import { createReservation } from '../../actions'
 
