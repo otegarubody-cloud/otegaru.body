@@ -44,14 +44,70 @@ export async function createReservation(data: {
 
     // Google Calendar data from GAS (best effort: on failure, DB check only)
     let gasBusySlots: { date: string, start: string, end: string, title: string }[] = []
+    let gasDates: { date: string, status: string }[] = []
     try {
       const gasRes = await fetch(GAS_URL, { cache: 'no-store' })
       const gasData = await gasRes.json()
       if (gasData.status === 'success') {
         gasBusySlots = gasData.busySlots || []
+        gasDates = gasData.dates || []
       }
     } catch (gasError) {
       console.error('Failed to fetch GAS data for create validation', gasError)
+    }
+
+    // Server-side validation shared with the lite flow (same rules as
+    // rescheduleReservation and the booking calendar): required fields,
+    // past dates/times, booking range, business day, and 18:00 closing.
+    // The main booking page already enforces these in the client, so this
+    // only newly rejects requests that bypassed the client.
+    if (!data.name?.trim() || !data.phone?.trim() || !data.email?.trim() || !data.menu?.trim() || !data.date || !data.time) {
+      return { success: false, message: 'お名前・電話番号・メールアドレス・メニュー・日時を入力してください。' }
+    }
+    if (!/^[0-9]+$/.test(data.phone.trim())) {
+      return { success: false, message: '電話番号はハイフンなしの半角数字で入力してください。' }
+    }
+    if (!/.+@.+\..+/.test(data.email.trim())) {
+      return { success: false, message: 'メールアドレスの形式が正しくありません。' }
+    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(data.date) || !TIME_SLOTS.includes(data.time)) {
+      return { success: false, message: '日時の形式が正しくありません。' }
+    }
+    if (!menuRecord) {
+      return { success: false, message: 'メニューが見つかりませんでした。メニューを選び直してください。' }
+    }
+    const nowJst = new Date()
+    nowJst.setHours(nowJst.getHours() + 9)
+    const todayStr = nowJst.toISOString().split('T')[0]
+    const nowTimeStr = nowJst.toISOString().split('T')[1].slice(0, 5)
+    if (data.date < todayStr) {
+      return { success: false, message: '過去の日付には予約できません。' }
+    }
+    if (data.date === todayStr && data.time <= nowTimeStr) {
+      return { success: false, message: '過去の時間には予約できません。' }
+    }
+    const rangeSetting = await prisma.siteSetting.findUnique({ where: { key: 'booking_range_weeks' } })
+    const bookingRangeWeeks = rangeSetting ? parseInt(rangeSetting.value, 10) : 4
+    const maxDateObj = new Date(`${todayStr}T00:00:00Z`)
+    maxDateObj.setUTCDate(maxDateObj.getUTCDate() + bookingRangeWeeks * 7)
+    if (data.date > maxDateObj.toISOString().split('T')[0]) {
+      return { success: false, message: '予約可能な期間外の日付です。' }
+    }
+    const calendarDates = await prisma.calendarDate.findMany()
+    const availableDates = calendarDates.filter(d => d.type === '営業').map(d => d.date)
+    const closedDates = calendarDates.filter(d => d.type === '休業').map(d => d.date)
+    const weekday = new Date(`${data.date}T00:00:00Z`).getUTCDay()
+    let isBusinessDay = weekday === 2 || weekday === 3
+    if (availableDates.includes(data.date)) isBusinessDay = true
+    if (gasDates.some(d => d.date === data.date && d.status === '営業')) isBusinessDay = true
+    if (closedDates.includes(data.date) || gasDates.some(d => d.date === data.date && d.status === '休業')) {
+      isBusinessDay = false
+    }
+    if (!isBusinessDay) {
+      return { success: false, message: 'その日は営業日ではありません。別の日をお選びください。' }
+    }
+    if (end > 18 * 60) {
+      return { success: false, message: '営業時間（18:00まで）に収まる時間を選んでください。' }
     }
 
     // Blocked slots on the target date: confirmed reservations + GAS busy slots
@@ -147,7 +203,7 @@ export async function updateReservationStatus(id: string, status: string) {
       where: { id },
       data: { status }
     })
-    
+
     // Notify GAS about cancellation
     if (status === 'cancel') {
       try {
@@ -206,7 +262,7 @@ export async function rescheduleReservation(id: string, newDate: string, newTime
     // JST today / now (same approach as getReservationsByPhone)
     const nowJst = new Date()
     nowJst.setHours(nowJst.getHours() + 9)
-    const todayStr = nowJst.toISOString().split('T')[0]
+    const todayStr = nowJst.toISOString().split('T')}
     const nowTimeStr = nowJst.toISOString().split('T')[1].slice(0, 5)
 
     if (newDate < todayStr) {
