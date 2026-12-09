@@ -1,4 +1,4 @@
-// 軽い予約ページの完了画面（/booking-lite/done）。サーバー描画のみ。
+// 予約ページの完了画面（/booking-lite/done）。サーバー描画のみ。
 import { PrismaClient } from '@prisma/client'
 import type { ReactNode } from 'react'
 import { formatDateJa } from '../../../lib/lite-booking'
@@ -21,12 +21,12 @@ export default async function BookingLiteDonePage({ searchParams }: { searchPara
   )
 
   if (!id) {
-    return shell('ご予約が見つかりませんでした', <p><a href="/booking-lite" style={{ color: '#a85b2a' }}>軽い予約ページから予約する</a></p>)
+    return shell('ご予約が見つかりませんでした', <p><a href="/booking-lite" style={{ color: '#a85b2a' }}>予約ページから予約する</a></p>)
   }
 
   const reservation = await prisma.reservation.findUnique({ where: { id } })
   if (!reservation) {
-    return shell('ご予約が見つかりませんでした', <p><a href="/booking-lite" style={{ color: '#a85b2a' }}>軽い予約ページから予約する</a></p>)
+    return shell('ご予約が見つかりませんでした', <p><a href="/booking-lite" style={{ color: '#a85b2a' }}>予約ページから予約する</a></p>)
   }
 
   const menuRecord = await prisma.menu.findFirst({ where: { name: reservation.menu } })
@@ -44,7 +44,7 @@ export default async function BookingLiteDonePage({ searchParams }: { searchPara
         <p>お支払い：現金のみ</p>
       </div>
       <p>変更・キャンセルは、<a href="/confirm" style={{ color: '#a85b2a' }}>予約の確認・変更・キャンセル</a>からお願いします。</p>
-      <p><a href="/booking-lite" style={{ color: '#a85b2a' }}>軽い予約ページに戻る</a></p>
+      <p><a href="/booking-lite" style={{ color: '#a85b2a' }}>予約ページに戻る</a></p>
     </>
   ))
 }
