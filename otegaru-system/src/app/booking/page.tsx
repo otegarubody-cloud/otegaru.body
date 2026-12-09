@@ -55,7 +55,7 @@ export default async function BookingPage() {
         />
       </Suspense>
 
-      <Footer /> <script dangerouslySetInnerHTML={{ __html: `(function(){if(window.__bookingWatchdogDone)return;window.__bookingWatchdogDone=true;setTimeout(function(){var el=document.getElementById('booking-loading-overlay');if(el&&el.textContent&&el.textContent.indexOf('取得中')!==-1){el.innerHTML='<p>予約状況を取得できませんでした</p><button type="button" onclick="location.reload()">もう一度読み込む</button>';}},15000);})();` }} />
+      <Footer /> <script dangerouslySetInnerHTML={{ __html: `(function(){if(window.__bookingWatchdogDone)return;window.__bookingWatchdogDone=true;setTimeout(function(){var el=document.getElementById('booking-loading-overlay');if(el&&el.textContent&&el.textContent.indexOf('取得中')!==-1){el.innerHTML='<p>予約状況を取得できませんでした</p><button type="button" onclick="location.reload()">もう一度読み込む</button><p><a href="/booking-lite">うまく開かない方は軽いページへ</a></p>';}},15000);})();` }} />
     </>
   )
 }
