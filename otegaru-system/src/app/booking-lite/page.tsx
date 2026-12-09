@@ -1,4 +1,4 @@
-// JavaScript を使わずに予約できる軽いページ（/booking-lite）。
+// 予約ページ（/booking-lite）。
 // サーバー側で描画し、GET のリンクと POST のフォームだけで進む。
 // クライアントコンポーネントは使わない。
 import { PrismaClient } from '@prisma/client'
