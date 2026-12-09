@@ -59,7 +59,7 @@ export default async function KanriPage() {
   const accessStats = { days, total, pages, devices, browsers }
   const sortedPages = Object.entries(pages).sort((a, b) => b[1] - a[1])
   const sortedDevices = Object.entries(devices).sort((a, b) => b[1] - a[1])
-  const sortedBrowsers = Object.entries(browsers).sort((a, b) => b[1] - a[1])
+  const sortedBrowsers = Object.entries(browsers).sort((a, b) => b[1] - a[1]); const visitorMap = new Map<string, { vid: string; device: string; browser: string; total: number; days: Set<string>; pages: Record<string, number> }>(); const nowJst = new Date(Date.now() + 9 * 60 * 60 * 1000); const cutoffDate = new Date(nowJst.getTime() - 6 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10); accessRows.forEach((row) => { const dateStr = row.key.slice(7); if (dateStr < cutoffDate) return; try { const parsed = JSON.parse(row.value); Object.entries(parsed.visitors || {}).forEach(([vid, vv]) => { const v = vv as { n?: number; pages?: Record<string, number>; device?: string; browser?: string }; const e = visitorMap.get(vid) || { vid, device: v.device || '不明', browser: v.browser || '不明', total: 0, days: new Set<string>(), pages: {} as Record<string, number> }; e.total += v.n || 0; e.days.add(dateStr); if (v.device) e.device = v.device; if (v.browser) e.browser = v.browser; Object.entries(v.pages || {}).forEach(([p, c]) => { e.pages[p] = (e.pages[p] || 0) + (c as number) }); visitorMap.set(vid, e) }) } catch {} }); const sortedVisitors = [...visitorMap.values()].sort((a, b) => b.total - a.total).slice(0, 30)
 
   return (
     <div style={{ background: '#f8fafc', minHeight: '100vh' }}>
@@ -91,9 +91,9 @@ export default async function KanriPage() {
         <h3 style={{ margin: '16px 0 8px 0', fontSize: '1rem', color: '#1e293b' }}>ページ別</h3>
         {sortedPages.length === 0 ? (<p style={{ color: '#64748b' }}>まだありません</p>) : (<ul style={{ margin: '0 0 16px 0', paddingLeft: '20px' }}>{sortedPages.map(([p, c]) => (<li key={p}>{p === '/' ? 'home' : p}：{c}件</li>))}</ul>)}
         <h3 style={{ margin: '16px 0 8px 0', fontSize: '1rem', color: '#1e293b' }}>デバイス別</h3>
-        {sortedDevices.length === 0 ? (<p style={{ color: '#64748b' }}>まだありません</p>) : (<ul style={{ margin: '0 0 16px 0', paddingLeft: '20px' }}>{sortedDevices.map(([p, c]) => (<li key={p}>{p === '/' ? 'home' : p}：{c}件</li>))}</ul>)}
+        {sortedDevices.length === 0 ? (<p style={{ color: '#64748b' }}>まだありません</p>) : (<ul style={{ margin: '0 0 16px 0', paddingLeft: '20px' }}>{sortedDevices.map(([p, c]) => (<li key={p}>{p}：{c}件</li>))}</ul>)}
         <h3 style={{ margin: '16px 0 8px 0', fontSize: '1rem', color: '#1e293b' }}>ブラウザ別</h3>
-        {sortedBrowsers.length === 0 ? (<p style={{ color: '#64748b' }}>まだありません</p>) : (<ul style={{ margin: '0', paddingLeft: '20px' }}>{sortedBrowsers.map(([p, c]) => (<li key={p}>{p === '/' ? 'home' : p}：{c}件</li>))}</ul>)}
+        {sortedBrowsers.length === 0 ? (<p style={{ color: '#64748b' }}>まだありません</p>) : (<ul style={{ margin: '0', paddingLeft: '20px' }}>{sortedBrowsers.map(([p, c]) => (<li key={p}>{p}：{c}件</li>))}</ul>)}<h3 style={{ margin: '16px 0 8px 0', fontSize: '1rem', color: '#1e293b' }}>端末ごとの訪問（直近7日）</h3>{sortedVisitors.length === 0 ? (<p style={{ margin: '0 0 16px 0', color: '#64748b' }}>まだ記録がありません</p>) : (<ul style={{ margin: '0 0 16px 0', paddingLeft: '20px' }}>{sortedVisitors.map((v) => (<li key={v.vid}>{v.vid}（{v.device}・{v.browser}）：{v.total}件（{[...v.days].sort().reverse().map((d) => `${Number(d.split('-')[1])}/${Number(d.split('-')[2])}`).join('・')}） {Object.entries(v.pages).sort((a, b) => b[1] - a[1]).map(([p, c]) => `${p === '/' ? 'home' : p}：{c}件`).join('、')}</li>))}</ul>)}
       </div>
     </div>
   )
