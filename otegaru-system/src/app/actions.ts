@@ -262,7 +262,7 @@ export async function rescheduleReservation(id: string, newDate: string, newTime
     // JST today / now (same approach as getReservationsByPhone)
     const nowJst = new Date()
     nowJst.setHours(nowJst.getHours() + 9)
-    const todayStr = nowJst.toISOString().split('T')}
+    const todayStr = nowJst.toISOString().split('T')[0]
     const nowTimeStr = nowJst.toISOString().split('T')[1].slice(0, 5)
 
     if (newDate < todayStr) {
