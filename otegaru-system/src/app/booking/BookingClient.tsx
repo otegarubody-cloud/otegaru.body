@@ -74,7 +74,7 @@ export default function BookingClient({
       })
       .catch(() => setGasError(true))
       .finally(() => { clearTimeout(timeoutId); setIsLoadingGas(false) })
-  }, []); useEffect(() => { loadGasData() }, [loadGasData])
+  }, []); useEffect(() => { loadGasData() }, [loadGasData]) /* 10秒ウォッチドッグ: 読み込みが終わらない場合は取得失敗と同じエラー表示に切り替える */ useEffect(() => { if (!isLoadingGas) return; const timer = setTimeout(() => { setGasError(true); setIsLoadingGas(false) }, 10000); return () => clearTimeout(timer) }, [isLoadingGas])
 
   useEffect(() => {
     if (autoMenu) {
@@ -272,7 +272,7 @@ export default function BookingClient({
     return (
       <div className="calendar-container" id="calendar-container" style={{ position: 'relative' }}>
         { (isLoadingGas || (gasError && !isLoadingGas)) && (
-          <div style={{
+          <div id="booking-loading-overlay" style={{
             position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, 
             background: 'rgba(255,255,255,0.8)', zIndex: 10, display: 'flex', 
             alignItems: 'center', justifyContent: 'center', borderRadius: '12px',
