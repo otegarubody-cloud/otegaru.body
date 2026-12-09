@@ -8,7 +8,7 @@ import { fetchGasData, formatDateJa, getJstToday, isBusinessDay, isMenuAvailable
 const prisma = new PrismaClient()
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'ご予約（軽いページ） | おてがる整体' }
+export const metadata = { title: 'ご予約 | おてがる整体' }
 
 const STYLES = `
   .lite-wrap { max-width: 640px; margin: 0 auto; padding: 16px; font-size: 18px; line-height: 1.8; color: #3a2e28; }
@@ -93,8 +93,8 @@ export default async function BookingLitePage({ searchParams }: { searchParams: 
       days.push(d.toISOString().split('T')[0])
     }
     return (
-      <LiteShell title="ご予約（軽いページ）">
-        <p>JavaScript を使わない、軽い予約ページです。日付を選んでください。</p>
+      <LiteShell title="ご予約">
+        <p>日付を選んでください。</p>
         <p>営業時間 10:00〜18:00 ／ お支払い 現金のみ</p>
         <div>
           {days.map(d => {
