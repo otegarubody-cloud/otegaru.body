@@ -11,3 +11,5 @@ export async function GET() {
   } catch {
     return NextResponse.json({ status: 'error' }, { status: 502 })
 }
+
+}
