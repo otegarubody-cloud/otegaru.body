@@ -57,6 +57,9 @@ export default async function KanriPage() {
     Object.entries(day.browsers).forEach(([k, v]) => { browsers[k] = (browsers[k] || 0) + (v as number) })
   }
   const accessStats = { days, total, pages, devices, browsers }
+  const sortedPages = Object.entries(pages).sort((a, b) => b[1] - a[1])
+  const sortedDevices = Object.entries(devices).sort((a, b) => b[1] - a[1])
+  const sortedBrowsers = Object.entries(browsers).sort((a, b) => b[1] - a[1])
 
   return (
     <div style={{ background: '#f8fafc', minHeight: '100vh' }}>
@@ -66,6 +69,32 @@ export default async function KanriPage() {
         initialSettings={settings}
         accessStats={accessStats}
       />
+      <div style={{ background: 'white', padding: '24px', borderRadius: '12px', border: '1px solid #e2e8f0', margin: '0 40px 40px' }}>
+        <h2 style={{ margin: '0 0 8px 0', fontSize: '1.3rem', color: '#1e293b' }}>アクセス状況（直近7日）</h2>
+        <p style={{ color: '#64748b', fontSize: '0.9rem', margin: '0 0 16px 0' }}>合計 {total}件</p>
+        <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '16px' }}>
+          <thead>
+            <tr style={{ textAlign: 'left', color: '#64748b', borderBottom: '1px solid #e2e8f0' }}>
+              <th style={{ padding: '8px 12px' }}>日付</th>
+              <th style={{ padding: '8px 12px' }}>アクセス数</th>
+            </tr>
+          </thead>
+          <tbody>
+            {days.map((d) => (
+              <tr key={d.date} style={{ borderBottom: '1px solid #f1f5f9' }}>
+                <td style={{ padding: '8px 12px' }}>{d.date}</td>
+                <td style={{ padding: '8px 12px' }}>{d.total}件</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <h3 style={{ margin: '16px 0 8px 0', fontSize: '1rem', color: '#1e293b' }}>ページ別</h3>
+        {sortedPages.length === 0 ? (<p style={{ color: '#64748b' }}>まだありません</p>) : (<ul style={{ margin: '0 0 16px 0', paddingLeft: '20px' }}>{sortedPages.map(([p, c]) => (<li key={p}>{p}：{c}件</li>))}</ul>)}
+        <h3 style={{ margin: '16px 0 8px 0', fontSize: '1rem', color: '#1e293b' }}>デバイス別</h3>
+        {sortedDevices.length === 0 ? (<p style={{ color: '#64748b' }}>まだありません</p>) : (<ul style={{ margin: '0 0 16px 0', paddingLeft: '20px' }}>{sortedDevices.map(([p, c]) => (<li key={p}>{p}：{c}件</li>))}</ul>)}
+        <h3 style={{ margin: '16px 0 8px 0', fontSize: '1rem', color: '#1e293b' }}>ブラウザ別</h3>
+        {sortedBrowsers.length === 0 ? (<p style={{ color: '#64748b' }}>まだありません</p>) : (<ul style={{ margin: '0', paddingLeft: '20px' }}>{sortedBrowsers.map(([p, c]) => (<li key={p}>{p}：{c}件</li>))}</ul>)}
+      </div>
     </div>
   )
 }
