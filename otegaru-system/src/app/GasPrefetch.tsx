@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 
-const GAS_URL = 'https://script.google.com/macros/s/AKfycby-mLIQe6MH3xq4G5LBlLv1RZqAcMAAp5dquqdC1mFp-aCikcPDsOOWb70Q4PsV8D4X/exec'
+// 予約状況はサイト内の /api/gas 経由で取得する
 const CACHE_KEY = 'gasDataV1'
 const CACHE_TTL_MS = 60 * 1000
 
@@ -18,7 +18,7 @@ export default function GasPrefetch() {
       }
     } catch {
     }
-    fetch(GAS_URL)
+    fetch('/api/gas')
       .then(res => res.json())
       .then(data => {
         try {
