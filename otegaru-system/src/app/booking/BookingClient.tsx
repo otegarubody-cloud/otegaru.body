@@ -278,7 +278,7 @@ export default function BookingClient({
             alignItems: 'center', justifyContent: 'center', borderRadius: '12px',
             fontWeight: 'bold', color: 'var(--primary)'
           }}>
-            {gasError ? <>予約状況を取得できませんでした<button type="button" onClick={loadGasData}>もう一度読み込む</button><a href="/booking-lite">うまく開かない方は軽いページへ</a></> : '予約状況を取得中...'}
+            {gasError ? <>予約状況を取得できませんでした<button type="button" onClick={loadGasData}>もう一度読み込む</button><a href="/booking-lite">うまく開かない方はこちら</a></> : '予約状況を取得中...'}
           </div>
         )}
         <div className="calendar-header">
