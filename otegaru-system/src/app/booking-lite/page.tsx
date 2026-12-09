@@ -11,29 +11,43 @@ export const dynamic = 'force-dynamic'
 export const metadata = { title: 'ご予約 | おてがる整体' }
 
 const STYLES = `
-  .lite-wrap { max-width: 640px; margin: 0 auto; padding: 16px; font-size: 18px; line-height: 1.8; color: #3a2e28; }
+  .lite-wrap { max-width: 640px; margin: 0 auto; padding: 20px 20px 48px; font-size: 18px; line-height: 1.8; color: #3a2e28; }
   .lite-wrap h1 { font-size: 1.6rem; margin: 8px 0 4px; }
-  .lite-wrap h2 { font-size: 1.25rem; margin: 8px 0 12px; }
+  .lite-wrap h2 { font-size: 1.35rem; margin: 8px 0 12px; }
   .lite-wrap a { color: #a85b2a; }
-  .lite-day, .lite-slot { display: block; padding: 14px 16px; margin: 8px 0; border: 2px solid #e8d5c4; border-radius: 12px; background: #fff; text-decoration: none; color: #3a2e28; font-size: 1.1rem; }
+  .lite-wrap a:focus-visible, .lite-wrap button:focus-visible, .lite-wrap input:focus-visible, .lite-wrap textarea:focus-visible { outline: 2px solid #a85b2a; outline-offset: 2px; }
+  .lite-steps { display: flex; gap: 4px; list-style: none; margin: 16px 0 24px; padding: 0; font-size: 15px; color: #78716c; }
+  .lite-steps li { flex: 1; text-align: center; padding: 8px 2px; border-bottom: 2px solid #e7e5e4; }
+  .lite-steps li[aria-current="step"] { color: #a85b2a; font-weight: 700; border-bottom-color: #a85b2a; }
+  .lite-day, .lite-slot { display: flex; align-items: center; min-height: 56px; padding: 16px 18px; margin: 12px 0; border: 1px solid #d6cfc8; border-radius: 12px; background: #fff; text-decoration: none; color: #3a2e28; font-size: 1.1rem; }
   .lite-day:hover, .lite-slot:hover { border-color: #a85b2a; }
-  .lite-closed { padding: 14px 16px; margin: 8px 0; border-radius: 12px; background: #f3ece6; color: #8a7a70; }
-  .lite-btn { display: block; width: 100%; padding: 16px; margin-top: 16px; border: none; border-radius: 12px; background: #a85b2a; color: #fff; font-size: 1.15rem; }
-  .lite-field { margin: 16px 0; }
-  .lite-field label { display: block; font-weight: bold; margin-bottom: 4px; }
-  .lite-field input, .lite-field textarea { width: 100%; padding: 12px; font-size: 1.1rem; border: 2px solid #d8c3b0; border-radius: 8px; box-sizing: border-box; }
-  .lite-menu { display: block; padding: 12px; margin: 8px 0; border: 2px solid #e8d5c4; border-radius: 12px; background: #fff; }
-  .lite-box { padding: 16px; border-radius: 12px; background: #fff; border: 2px solid #e8d5c4; }
-  .lite-error { padding: 16px; border-radius: 12px; background: #fdecea; border: 2px solid #d88; }
+  .lite-closed { padding: 16px 18px; margin: 12px 0; border: 1px solid #e7e5e4; border-radius: 12px; background: #f5f5f4; color: #78716c; }
+  .lite-btn { display: block; width: 100%; min-height: 56px; padding: 16px; margin-top: 16px; border: none; border-radius: 12px; background: #a85b2a; color: #fff; font-size: 1.15rem; font-weight: 700; }
+  .lite-field { margin: 20px 0; }
+  .lite-field label { display: block; font-weight: bold; margin-bottom: 8px; }
+  .lite-field input, .lite-field textarea { width: 100%; min-height: 52px; padding: 14px; font-size: 1rem; border: 1px solid #a8a29e; border-radius: 8px; box-sizing: border-box; background: #fff; color: #3a2e28; }
+  .lite-menu { display: flex; gap: 12px; align-items: flex-start; padding: 16px 18px; margin: 12px 0; border: 1px solid #d6cfc8; border-radius: 12px; background: #fff; }
+  .lite-menu input { margin-top: 6px; accent-color: #a85b2a; }
+  .lite-box { padding: 20px; margin: 16px 0; border-radius: 12px; background: #fff; border: 1px solid #d6cfc8; }
+  .lite-box p { margin: 4px 0; }
+  .lite-error { padding: 20px; border-radius: 12px; background: #fff; border: 1px solid #d6d3d1; border-left: 4px solid #a85b2a; }
 `
 
-function LiteShell({ title, children }: { title: string, children: ReactNode }) {
+function LiteShell({ title, step, children }: { title: string, step?: number, children: ReactNode }) {
   return (
     <main className="lite-wrap">
       <style>{STYLES}</style>
       <p><a href="/">← ホームに戻る</a>　<a href="/booking">通常の予約ページ</a></p>
       <h1>おてがる整体</h1>
       <h2>{title}</h2>
+      {step ? (
+        <ol className="lite-steps" aria-label="予約の進み具合">
+          <li aria-current={step === 1 ? 'step' : undefined}>日付</li>
+          <li aria-current={step === 2 ? 'step' : undefined}>時間</li>
+          <li aria-current={step === 3 ? 'step' : undefined}>入力</li>
+          <li aria-current={step === 4 ? 'step' : undefined}>完了</li>
+        </ol>
+      ) : null}
       {children}
     </main>
   )
@@ -93,7 +107,7 @@ export default async function BookingLitePage({ searchParams }: { searchParams: 
       days.push(d.toISOString().split('T')[0])
     }
     return (
-      <LiteShell title="ご予約">
+      <LiteShell title="ご予約" step={1}>
         <p>日付を選んでください。</p>
         <p>営業時間 10:00〜18:00 ／ お支払い 現金のみ</p>
         <div>
@@ -124,7 +138,7 @@ export default async function BookingLitePage({ searchParams }: { searchParams: 
   // ② 時間を選択（メニューごとに空き枠を計算）
   if (!time) {
     return (
-      <LiteShell title={`${formatDateJa(date)}の空き時間`}>
+      <LiteShell title={`${formatDateJa(date)}の空き時間`} step={2}>
         <p><a href="/booking-lite">← 日付を選び直す</a></p>
         <form method="get" action="/booking-lite">
           <input type="hidden" name="date" value={date} />
@@ -161,7 +175,7 @@ export default async function BookingLitePage({ searchParams }: { searchParams: 
   }
 
   return (
-    <LiteShell title="お客様情報のご入力">
+    <LiteShell title="お客様情報のご入力" step={3}>
       <p><a href={`/booking-lite?date=${date}`}>← 時間を選び直す</a></p>
       <div className="lite-box">
         <p>日時：{formatDateJa(date)} {time}〜</p>
