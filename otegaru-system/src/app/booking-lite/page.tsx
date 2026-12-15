@@ -210,6 +210,8 @@ export default async function BookingLitePage({ searchParams }: { searchParams: 
         </div>
         <button className="lite-btn" type="submit">予約を確定する</button>
       </form>
+      {/* 送信中はボタンを押せなくして二重送信を防ぐ（JavaScript が使えない場合もフォームはそのまま使えます） */}
+      <script dangerouslySetInnerHTML={{ __html: "var f=document.querySelector('form');if(f){f.addEventListener('submit',function(){var b=f.querySelector('button[type=submit]');if(b){b.disabled=true;b.textContent='送信中です。そのままお待ちください';}});}" }} />
     </LiteShell>
   )
 }
