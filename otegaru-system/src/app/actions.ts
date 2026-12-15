@@ -110,6 +110,10 @@ export async function createReservation(data: {
       return { success: false, message: '営業時間（18:00まで）に収まる時間を選んでください。' }
     }
 
+    // 二重送信対策：同じ電話番号・日時の確定済み予約があれば、新しく作らず既存の予約を成功として返す
+    const dup = await prisma.reservation.findFirst({ where: { phone: data.phone, date: data.date, time: data.time, status: 'confirmed' } })
+    if (dup) return { success: true, id: dup.id }
+
     // Blocked slots on the target date: confirmed reservations + GAS busy slots
     // Reservations occupy treatment time + cleanup buffer; GAS busy slots keep their raw range (no buffer)
     const reservationBlocked: string[] = []
