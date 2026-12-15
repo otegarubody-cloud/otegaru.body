@@ -474,7 +474,7 @@ export default function BookingClient({
                     <textarea id="cust-notes" rows={3} value={notes} onChange={e=>setNotes(e.target.value)} placeholder=""></textarea>
                   </div>
                   <button type="submit" className="btn-submit" disabled={isSubmitting}>
-                    {isSubmitting ? '送信中...' : '予約を確定する'}
+                    {isSubmitting ? '送信中です。そのままお待ちください' : '予約を確定する'}
                   </button>
                 </form>
               </div>
