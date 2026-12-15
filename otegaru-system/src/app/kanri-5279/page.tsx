@@ -66,7 +66,7 @@ export default async function KanriPage() {
             <style>{'.kanri-readable{--primary:#a85b2a;background:#fff!important;color:#26221f;font-size:17px;line-height:1.7}' +
               '.kanri-readable *{box-shadow:none!important}' +
               '.kanri-readable>div:nth-of-type(1){max-width:1440px;margin:0 auto}' +
-              '.kanri-readable>div:nth-of-type(1)>div:first-child{width:244px!important;padding:36px 16px!important}' +
+              '.kanri-readable>div:nth-of-type(1)>div:first-child{width:224px!important;padding:36px 16px!important}' +
               '.kanri-readable>div:nth-of-type(1)>div:first-child{background:#fff!important;border-right:1px solid #e7ded6!important}' +
               '.kanri-readable>div:nth-of-type(1)>div:nth-child(2){min-width:0!important;padding:36px 36px 64px!important}' +
               '.kanri-readable>div:nth-of-type(2){max-width:1360px;width:calc(100% - 48px);margin:8px auto 64px!important}' +
@@ -84,7 +84,7 @@ export default async function KanriPage() {
               '.kanri-readable .admin-nav-item.active{border-color:#e3cbb8!important;border-left:4px solid #a85b2a!important}'+
               '.kanri-readable>div:first-of-type{background:#fff!important}'+
               '.kanri-readable ul{padding-left:24px!important}'+
-              '.kanri-readable button,.kanri-readable a.btn-primary-outline{min-height:44px!important;padding:10px 18px!important}'+
+              '.kanri-readable button,.kanri-readable a.btn-primary-outline{min-height:44px!important;padding:10px 14px!important}'+
               '.kanri-readable button,.kanri-readable a.btn-primary-outline{font-size:16px!important;border-radius:8px!important}'+
               '.kanri-readable a.btn-primary-outline{display:inline-flex;align-items:center;background:#fff!important}'+
               '.kanri-readable a.btn-primary-outline{color:#a85b2a!important;border:1.5px solid #c9a582!important}'+
@@ -119,7 +119,7 @@ export default async function KanriPage() {
               '.kanri-readable [style*="148, 163, 184"]{color:#6f6257!important}'+
               '.kanri-readable table{display:block;overflow-x:auto;max-width:100%}'+
               '.kanri-readable td:nth-child(4){white-space:nowrap!important}'+
-              '.kanri-readable td:nth-child(3){min-width:170px}'+
+              '.kanri-readable td:nth-child(3){min-width:150px}'+
               
               '.kanri-readable [style*="30, 41, 59"]{color:#26221f!important}'+
               '.kanri-readable :focus-visible{outline:3px solid #a85b2a}'+
