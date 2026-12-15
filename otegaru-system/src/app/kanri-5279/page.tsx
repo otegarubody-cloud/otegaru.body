@@ -77,9 +77,9 @@ export default async function KanriPage() {
               '.kanri-readable h3{font-size:21px!important;margin:32px 0 12px!important;color:#26221f!important}' +
               '.kanri-readable h4{font-size:18px!important;margin:0 0 10px!important;color:#26221f!important}'+
               '.kanri-readable>div:last-child h2{margin-top:0!important}'+
-              '.kanri-readable .admin-nav-item{font-size:18px!important;font-weight:600!important;color:#3d362f!important}'+
+              '.kanri-readable .admin-nav-item{font-size:17px!important;font-weight:600!important;color:#3d362f!important}'+
               '.kanri-readable .admin-nav-item{background:transparent!important;border:1px solid transparent!important}'+
-              '.kanri-readable .admin-nav-item{border-radius:8px!important;padding:14px 18px!important;min-height:52px}'+
+              '.kanri-readable .admin-nav-item{border-radius:8px!important;padding:14px 12px!important;min-height:52px;white-space:nowrap}'+
               '.kanri-readable .admin-nav-item.active{background:#f7ede4!important;color:#a85b2a!important}'+
               '.kanri-readable .admin-nav-item.active{border-color:#e3cbb8!important;border-left:4px solid #a85b2a!important}'+
               '.kanri-readable>div:first-of-type{background:#fff!important}'+
