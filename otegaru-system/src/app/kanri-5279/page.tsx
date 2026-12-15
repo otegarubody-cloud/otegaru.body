@@ -117,6 +117,10 @@ export default async function KanriPage() {
               '.kanri-readable div{border-color:#e7ded6!important}'+
               '.kanri-readable [style*="100, 116, 139"]{color:#554c44!important}'+
               '.kanri-readable [style*="148, 163, 184"]{color:#6f6257!important}'+
+              '.kanri-readable table{display:block;overflow-x:auto;max-width:100%}'+
+              '.kanri-readable td:nth-child(4){white-space:nowrap!important}'+
+              '.kanri-readable td:nth-child(3){min-width:210px}'+
+              
               '.kanri-readable [style*="30, 41, 59"]{color:#26221f!important}'+
               '.kanri-readable :focus-visible{outline:3px solid #a85b2a}'+
               '.kanri-readable [style*="248, 250, 252"]{background:#faf6f1!important}'+
