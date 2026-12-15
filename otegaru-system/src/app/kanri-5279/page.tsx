@@ -65,11 +65,11 @@ export default async function KanriPage() {
     <div className="kanri-readable" style={{ background: '#f8fafc', minHeight: '100vh' }}>
             <style>{'.kanri-readable{--primary:#a85b2a;background:#fff!important;color:#26221f;font-size:17px;line-height:1.7}' +
               '.kanri-readable *{box-shadow:none!important}' +
-              '.kanri-readable>div:nth-of-type(1){max-width:1320px;margin:0 auto}' +
+              '.kanri-readable>div:nth-of-type(1){max-width:1440px;margin:0 auto}' +
               '.kanri-readable>div:nth-of-type(1)>div:first-child{width:244px!important;padding:36px 16px!important}' +
               '.kanri-readable>div:nth-of-type(1)>div:first-child{background:#fff!important;border-right:1px solid #e7ded6!important}' +
               '.kanri-readable>div:nth-of-type(1)>div:nth-child(2){min-width:0!important;padding:44px 44px 64px!important}' +
-              '.kanri-readable>div:nth-of-type(2){max-width:1240px;width:calc(100% - 48px);margin:8px auto 64px!important}' +
+              '.kanri-readable>div:nth-of-type(2){max-width:1360px;width:calc(100% - 48px);margin:8px auto 64px!important}' +
               '.kanri-readable>div:nth-of-type(2){padding:36px 40px!important;border:1px solid #e7ded6!important;background:#fff!important}' +
               '.kanri-readable p,.kanri-readable li,.kanri-readable td{font-size:17px!important;line-height:1.7!important}' +
               '.kanri-readable h1{font-size:30px!important;line-height:1.4!important;color:#26221f!important}' +
