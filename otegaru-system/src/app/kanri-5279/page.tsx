@@ -68,7 +68,7 @@ export default async function KanriPage() {
               '.kanri-readable>div:nth-of-type(1){max-width:1440px;margin:0 auto}' +
               '.kanri-readable>div:nth-of-type(1)>div:first-child{width:244px!important;padding:36px 16px!important}' +
               '.kanri-readable>div:nth-of-type(1)>div:first-child{background:#fff!important;border-right:1px solid #e7ded6!important}' +
-              '.kanri-readable>div:nth-of-type(1)>div:nth-child(2){min-width:0!important;padding:44px 44px 64px!important}' +
+              '.kanri-readable>div:nth-of-type(1)>div:nth-child(2){min-width:0!important;padding:36px 36px 64px!important}' +
               '.kanri-readable>div:nth-of-type(2){max-width:1360px;width:calc(100% - 48px);margin:8px auto 64px!important}' +
               '.kanri-readable>div:nth-of-type(2){padding:36px 40px!important;border:1px solid #e7ded6!important;background:#fff!important}' +
               '.kanri-readable p,.kanri-readable li,.kanri-readable td{font-size:17px!important;line-height:1.7!important}' +
@@ -97,7 +97,7 @@ export default async function KanriPage() {
               '.kanri-readable th{background:#faf6f1!important;color:#3d362f!important;font-size:16px!important}'+
               '.kanri-readable th{font-weight:700!important;padding:14px 16px!important;white-space:nowrap}'+
               '.kanri-readable th{border-bottom:2px solid #d8c7b8!important;text-align:left;line-height:1.5!important}'+
-              '.kanri-readable td{padding:16px!important;border-bottom:1px solid #e7ded6!important}'+
+              '.kanri-readable td{padding:12px 14px!important;border-bottom:1px solid #e7ded6!important}'+
               '.kanri-readable td{vertical-align:middle;color:#26221f!important;line-height:1.6!important}'+
               '.kanri-readable tbody tr:nth-child(even){background:#fcfaf8!important}'+
               '.kanri-readable li{margin-bottom:8px}'+
@@ -119,7 +119,7 @@ export default async function KanriPage() {
               '.kanri-readable [style*="148, 163, 184"]{color:#6f6257!important}'+
               '.kanri-readable table{display:block;overflow-x:auto;max-width:100%}'+
               '.kanri-readable td:nth-child(4){white-space:nowrap!important}'+
-              '.kanri-readable td:nth-child(3){min-width:210px}'+
+              '.kanri-readable td:nth-child(3){min-width:170px}'+
               
               '.kanri-readable [style*="30, 41, 59"]{color:#26221f!important}'+
               '.kanri-readable :focus-visible{outline:3px solid #a85b2a}'+
@@ -128,7 +128,7 @@ export default async function KanriPage() {
               '.kanri-readable [style*="font-size: 2rem"]{font-size:36px!important}'+
               '.kanri-readable [style*="font-size: 1.8rem"]{font-size:28px!important}'+
               '.kanri-readable [style*="font-size: 1.5rem"]{font-size:26px!important}'+
-              '.kanri-readable div[style*="padding: 24px"]{padding:28px!important}'+
+              '.kanri-readable div[style*="padding: 24px"]{padding:20px!important}'+
               '@media (max-width:760px){'+
               '.kanri-readable>div:nth-of-type(1){flex-direction:column!important}'+
               '.kanri-readable>div:nth-of-type(1)>div:first-child{width:auto!important;padding:20px 16px 12px!important}'+
